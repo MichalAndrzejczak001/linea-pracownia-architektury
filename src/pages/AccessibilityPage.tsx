@@ -37,12 +37,12 @@ const SECTIONS: { h: Localized; p: Localized<string[]> }[] = [
     p: {
       pl: [
         'Film z realizacjami nie ma dźwięku ani audiodeskrypcji – zamiast tego ma napisy opisujące każdą realizację, a te same informacje są dostępne w zakładce Projekty.',
-        'Mapa OpenStreetMap na stronie Kontakt pochodzi z zewnętrznego serwisu i może nie być w pełni dostępna. Adres i opis dojazdu podajemy tekstem obok mapy.',
+        'Mapa Google na stronie Kontakt pochodzi z zewnętrznego serwisu i może nie być w pełni dostępna. Adres i opis dojazdu podajemy tekstem obok mapy.',
         'Poradnik PDF ma strukturę nagłówków, ale nie jest w pełni oznaczonym dokumentem PDF/UA. Na prośbę wyślemy jego treść w formie tekstowej.',
       ],
       en: [
         'The project video has no sound or audio description – instead it has captions describing each project, and the same information is available in the Projects section.',
-        'The OpenStreetMap map on the Contact page comes from an external service and may not be fully accessible. We provide the address and directions as text next to the map.',
+        'The Google map on the Contact page comes from an external service and may not be fully accessible. We provide the address and directions as text next to the map.',
         'The PDF guide has a heading structure but is not a fully tagged PDF/UA document. On request we will send its content as text.',
       ],
     },

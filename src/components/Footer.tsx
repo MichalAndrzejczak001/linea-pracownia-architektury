@@ -105,6 +105,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link to={path('terms')} className="hover:text-brass-light hover:underline">
+                {t.nav.terms}
+              </Link>
+            </li>
+            <li>
               <Link to={path('accessibility')} className="hover:text-brass-light hover:underline">
                 {t.nav.accessibility}
               </Link>
@@ -116,6 +121,10 @@ export function Footer() {
             </li>
           </ul>
         </div>
+        <p className="container-x pb-2 text-xs leading-relaxed text-paper/70">
+          {COMPANY.legal.legalName} · NIP {COMPANY.legal.nip} · REGON {COMPANY.legal.regon} · KRS {COMPANY.legal.krs} · {l(COMPANY.legal.court)} ·{' '}
+          {t.contact.capital}: {l(COMPANY.legal.capital)}
+        </p>
         <p className="container-x pb-6 text-xs leading-relaxed text-paper/60">{t.footer.disclaimer}</p>
       </div>
     </footer>

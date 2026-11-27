@@ -1,4 +1,4 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { CalendarPlus } from 'lucide-react'
 import { useI18n } from '../i18n/LanguageContext'
 import { COMPANY } from '../data/company'
@@ -72,9 +72,19 @@ export function NewsDetailPage() {
                   <dd className="font-bold">{l(post.event.place)}</dd>
                 </div>
               </dl>
-              <a href={icsHref(post, title, l(post.event.place))} download={`${post.slug}.ics`} className="btn-light mt-6 w-full">
-                <CalendarPlus aria-hidden="true" className="h-4 w-4" /> {t.news.addToCalendar}
-              </a>
+              {post.event.date >= new Date().toISOString().slice(0, 10) ? (
+                <a href={icsHref(post, title, l(post.event.place))} download={`${post.slug}.ics`} className="btn-light mt-6 w-full">
+                  <CalendarPlus aria-hidden="true" className="h-4 w-4" /> {t.news.addToCalendar}
+                </a>
+              ) : (
+                <p className="mt-6 border-t border-paper/20 pt-4 text-sm text-paper/80">
+                  {t.news.eventPast}{' '}
+                  <Link to={path('news')} className="font-semibold text-brass-light underline">
+                    {t.nav.news}
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
           )}
           <div className="border border-line bg-white p-6">

@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { CheckCircle2, Clock, Info, Mail, MapPin, Phone } from 'lucide-react'
+import { Building2, CheckCircle2, Clock, ExternalLink, Info, Mail, MapPin, Navigation, Phone } from 'lucide-react'
 import { useI18n } from '../i18n/LanguageContext'
 import { fmt } from '../i18n/pl'
 import { LOCALE } from '../i18n/types'
 import { COMPANY } from '../data/company'
 import { STANDARDS } from '../data/services'
-import { EMAIL_RE, PHONE_RE, digitsCount } from '../lib/validation'
+import { EMAIL_RE, PHONE_RE, POSTAL_RE, cityForPostal, digitsCount, formatPostal, isServiceArea } from '../lib/validation'
 import { PageHeader, Seo } from '../components/ui'
 
 const TYPES = ['house', 'catalog', 'extension', 'interior', 'adaptation', 'commercial', 'plot', 'supervision', 'other'] as const
@@ -19,7 +19,8 @@ interface Values {
   email: string
   phone: string
   type: string
-  location: string
+  postalCode: string
+  city: string
   area: string
   budget: string
   start: string
@@ -28,6 +29,7 @@ interface Values {
   mode: (typeof MODES)[number]
   slot: string
   nda: boolean
+  terms: boolean
   consent: boolean
   newsletter: boolean
 }
@@ -69,7 +71,8 @@ export function ContactPage() {
       email: '',
       phone: '',
       type: (TYPES as readonly string[]).includes(type) ? type : '',
-      location: '',
+      postalCode: '',
+      city: '',
       area,
       budget: '',
       start: '',
@@ -78,6 +81,7 @@ export function ContactPage() {
       mode: 'online',
       slot: '',
       nda: false,
+      terms: false,
       consent: false,
       newsletter: false,
     }
@@ -85,6 +89,7 @@ export function ContactPage() {
   const [errors, setErrors] = useState<Errors>({})
   const [attempted, setAttempted] = useState(false)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
+  const [cityAuto, setCityAuto] = useState(false)
 
   const slots = useMemo(() => upcomingSlots(), [])
   const dayFmt = new Intl.DateTimeFormat(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long' })
@@ -97,14 +102,24 @@ export function ContactPage() {
     else if (!EMAIL_RE.test(v.email.trim())) e.email = t.contact.errors.email
     if (v.phone.trim() && (!PHONE_RE.test(v.phone.trim()) || digitsCount(v.phone) < 9 || digitsCount(v.phone) > 15)) e.phone = t.contact.errors.phone
     if (!v.type) e.type = req
+    if (v.postalCode && !POSTAL_RE.test(v.postalCode)) e.postalCode = t.contact.errors.postalCode
     if (v.area && (Number(v.area) < 10 || Number(v.area) > 5000 || Number.isNaN(Number(v.area)))) e.area = t.contact.errors.area
     if (v.message.trim().length < 20) e.message = v.message.trim() ? t.contact.errors.message : req
+    if (!v.terms) e.terms = t.contact.errors.terms
     if (!v.consent) e.consent = t.contact.errors.consent
     return e
   }
 
   const set = <K extends Field>(key: K, value: Values[K]) => {
     const next = { ...values, [key]: value }
+    if (key === 'city') setCityAuto(false)
+    // Po wpisaniu znanego kodu z okolic Łodzi podpowiadamy miejscowość – tylko gdy pole jest puste
+    // albo było wypełnione automatycznie (wtedy zmiana kodu czyści nieaktualną podpowiedź)
+    if (key === 'postalCode' && (!values.city || cityAuto)) {
+      const city = cityForPostal(next.postalCode)
+      next.city = city ?? ''
+      setCityAuto(!!city)
+    }
     setValues(next)
     if (attempted) setErrors(validate(next)) // po pierwszej próbie wysyłki walidujemy na bieżąco
   }
@@ -175,7 +190,7 @@ export function ContactPage() {
                   [
                     [f.email, values.email],
                     [f.type, values.type && f.types[values.type as (typeof TYPES)[number]]],
-                    [f.location, values.location],
+                    [f.location, [values.postalCode, values.city.trim()].filter(Boolean).join(' ')],
                     [f.area, values.area && `${values.area} m²`],
                     [f.meetingMode, f.modes[values.mode]],
                     [f.slot, values.slot ? `${dayFmt.format(new Date(values.slot.split('T')[0] + 'T12:00'))}, ${values.slot.split('T')[1]}` : f.slotNone],
@@ -256,17 +271,47 @@ export function ContactPage() {
                   </select>
                   {error('type')}
                 </div>
-                <div>
-                  {label('location', f.location)}
-                  <input
-                    {...inputProps('location')}
-                    type="text"
-                    className="field"
-                    placeholder={f.locationPlaceholder}
-                    value={values.location}
-                    onChange={(e) => set('location', e.target.value)}
-                  />
-                </div>
+                <fieldset className="sm:col-span-2">
+                  <legend className="field-label">{f.location}</legend>
+                  <div className="grid gap-5 sm:grid-cols-[10rem_1fr]">
+                    <div>
+                      {label('postalCode', f.postalCode)}
+                      <input
+                        {...inputProps('postalCode')}
+                        aria-describedby={[errors.postalCode && 'postalCode-error', 'location-hint'].filter(Boolean).join(' ')}
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="postal-code"
+                        maxLength={6}
+                        className="field"
+                        placeholder={f.postalPlaceholder}
+                        value={values.postalCode}
+                        onChange={(e) => set('postalCode', formatPostal(e.target.value))}
+                      />
+                      {error('postalCode')}
+                    </div>
+                    <div>
+                      {label('city', f.city)}
+                      <input
+                        {...inputProps('city')}
+                        type="text"
+                        autoComplete="address-level2"
+                        className="field"
+                        placeholder={f.cityPlaceholder}
+                        value={values.city}
+                        onChange={(e) => set('city', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <p id="location-hint" className="mt-1 text-sm text-muted" aria-live="polite">
+                    {POSTAL_RE.test(values.postalCode) && (
+                      <>
+                        {isServiceArea(values.postalCode) ? f.inArea : f.outArea}
+                        {cityAuto && ` ${f.cityFilled}`}
+                      </>
+                    )}
+                  </p>
+                </fieldset>
                 <div>
                   {label('area', f.area)}
                   <input {...inputProps('area')} type="number" inputMode="numeric" min={10} max={5000} className="field" value={values.area} onChange={(e) => set('area', e.target.value)} />
@@ -360,6 +405,16 @@ export function ContactPage() {
                   {f.nda}
                 </Check>
                 <div>
+                  <Check name="terms" checked={values.terms} onChange={(v) => set('terms', v)} invalid={!!errors.terms} required requiredLabel={t.common.required}>
+                    {f.terms}{' '}
+                    <Link to={path('terms')} className="link" target="_blank">
+                      {f.termsLink}
+                    </Link>
+                    {f.termsAfter && ` ${f.termsAfter}`}.
+                  </Check>
+                  {error('terms')}
+                </div>
+                <div>
                   <Check name="consent" checked={values.consent} onChange={(v) => set('consent', v)} invalid={!!errors.consent} required requiredLabel={t.common.required}>
                     {f.consent}{' '}
                     <Link to={path('privacy')} className="link" target="_blank">
@@ -414,6 +469,7 @@ export function ContactPage() {
               </InfoRow>
             </dl>
           </div>
+          <CompanyBox />
           <MapBox />
         </aside>
       </div>
@@ -489,6 +545,41 @@ function InfoRow({ icon, label, children }: { icon: ReactNode; label: string; ch
   )
 }
 
+/** Dane rejestrowe firmy (NIP, REGON, KRS) – spółka musi je podawać na swojej stronie (art. 206 KSH). */
+function CompanyBox() {
+  const { t, l } = useI18n()
+  const c = t.contact
+  const L = COMPANY.legal
+  const rows: [string, string][] = [
+    [c.nip, L.nip],
+    [c.regon, L.regon],
+    [c.krs, L.krs],
+    [c.court, l(L.court)],
+    [c.capital, l(L.capital)],
+  ]
+  return (
+    <section className="border border-line bg-white p-6" aria-labelledby="company-title">
+      <h2 id="company-title" className="flex items-center gap-2 text-lg font-bold">
+        <Building2 aria-hidden="true" className="h-5 w-5 text-brass" />
+        {c.companyTitle}
+      </h2>
+      <p className="mt-3 font-semibold">{L.legalName}</p>
+      <dl className="mt-3 divide-y divide-line text-sm">
+        {rows.map(([k, v]) => (
+          <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3 py-2">
+            <dt className="text-muted">{k}</dt>
+            <dd className="font-semibold">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="mt-4 space-y-1.5 text-sm text-ink-2">
+        <li>{l(L.chamber)}.</li>
+        <li>{l(L.insurance)}.</li>
+      </ul>
+    </section>
+  )
+}
+
 /** Mapa ładowana dopiero po kliknięciu – bez łączenia z zewnętrznym serwerem przed zgodą użytkownika. */
 function MapBox() {
   const { t } = useI18n()
@@ -501,7 +592,14 @@ function MapBox() {
       <p className="mt-2 text-sm leading-relaxed text-muted">{t.contact.mapText}</p>
       <div className="mt-4 aspect-[4/3] w-full overflow-hidden bg-sand">
         {show ? (
-          <iframe title={t.contact.mapIframeTitle} src={COMPANY.osmEmbed} className="h-full w-full border-0" loading="lazy" />
+          <iframe
+            title={t.contact.mapIframeTitle}
+            src={COMPANY.map.embed}
+            className="h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
             <MapPin aria-hidden="true" className="h-8 w-8 text-brass" />
@@ -512,9 +610,16 @@ function MapBox() {
           </div>
         )}
       </div>
-      <a href={COMPANY.osmLink} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block text-sm">
-        {t.contact.mapOpen} <span className="sr-only">{t.common.externalLink}</span>
-      </a>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <a href={COMPANY.map.open} target="_blank" rel="noopener noreferrer" className="btn-outline">
+          <ExternalLink aria-hidden="true" className="h-4 w-4" />
+          {t.contact.mapOpen} <span className="sr-only">{t.common.externalLink}</span>
+        </a>
+        <a href={COMPANY.map.directions} target="_blank" rel="noopener noreferrer" className="btn-outline">
+          <Navigation aria-hidden="true" className="h-4 w-4" />
+          {t.contact.mapDirections} <span className="sr-only">{t.common.externalLink}</span>
+        </a>
+      </div>
     </section>
   )
 }

@@ -1,5 +1,7 @@
 import type { Localized } from '../i18n/types'
 
+const MAP_QUERY = encodeURIComponent('Ogrodowa 17, 91-065 Łódź')
+
 /** Dane kontaktowe fikcyjnej firmy LINEA (projekt studencki). */
 export const COMPANY = {
   name: 'LINEA Pracownia Architektury',
@@ -10,10 +12,32 @@ export const COMPANY = {
   phone: '+48 42 123 45 67',
   phoneHref: 'tel:+48421234567',
   email: 'biuro@linea-architekci.pl',
-  mapQuery: 'Ogrodowa 17, Łódź',
-  osmEmbed:
-    'https://www.openstreetmap.org/export/embed.html?bbox=19.4460%2C51.7760%2C19.4620%2C51.7820&layer=mapnik&marker=51.7790%2C19.4540',
-  osmLink: 'https://www.openstreetmap.org/?mlat=51.7790&mlon=19.4540#map=17/51.7790/19.4540',
+  /** Mapa Google: osadzenie bez klucza API oraz linki „otwórz” i „wyznacz trasę” (działają też w aplikacji mobilnej). */
+  map: {
+    embed: `https://maps.google.com/maps?q=${MAP_QUERY}&z=16&output=embed`,
+    open: `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`,
+    directions: `https://www.google.com/maps/dir/?api=1&destination=${MAP_QUERY}`,
+  },
+  /** Dane rejestrowe – fikcyjne, ale w poprawnym formacie (NIP i REGON mają prawidłowe cyfry kontrolne). */
+  legal: {
+    legalName: 'LINEA Pracownia Architektury sp. z o.o.',
+    nip: '725-284-13-17',
+    regon: '384527161',
+    krs: '0000843127',
+    court: {
+      pl: 'Sąd Rejonowy dla Łodzi-Śródmieścia w Łodzi, XX Wydział Gospodarczy KRS',
+      en: 'District Court for Łódź-Śródmieście in Łódź, 20th Commercial Division of the National Court Register',
+    } satisfies Localized,
+    capital: { pl: '50 000 zł (wpłacony w całości)', en: 'PLN 50,000 (fully paid up)' } satisfies Localized,
+    chamber: {
+      pl: 'Architekci prowadzący są członkami Łódzkiej Okręgowej Izby Architektów RP',
+      en: 'Our lead architects are members of the Łódź Regional Chamber of Architects',
+    } satisfies Localized,
+    insurance: {
+      pl: 'Obowiązkowe ubezpieczenie OC architektów – suma gwarancyjna 1 mln zł',
+      en: 'Mandatory professional liability insurance – cover of PLN 1 million',
+    } satisfies Localized,
+  },
   hours: {
     pl: [
       ['Poniedziałek – piątek', '9:00 – 17:00'],

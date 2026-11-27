@@ -4,25 +4,26 @@ import { COMPANY } from '../data/company'
 import { PageHeader, Seo } from '../components/ui'
 import { openCookieSettings } from '../components/CookieBanner'
 
-const UPDATED = '2026-11-02'
+const UPDATED = '2026-11-25'
+const L = COMPANY.legal
 
 const SECTIONS: { h: Localized; p: Localized<string[]> }[] = [
   {
     h: { pl: '1. Administrator danych', en: '1. Data controller' },
     p: {
-      pl: [`Administratorem Twoich danych osobowych jest ${COMPANY.name}, ${COMPANY.street}, ${COMPANY.postalCity}, e-mail: ${COMPANY.email}.`],
-      en: [`The controller of your personal data is ${COMPANY.name}, ${COMPANY.street}, ${COMPANY.postalCity}, e-mail: ${COMPANY.email}.`],
+      pl: [`Administratorem Twoich danych osobowych jest ${L.legalName}, ${COMPANY.street}, ${COMPANY.postalCity}, NIP ${L.nip}, REGON ${L.regon}, KRS ${L.krs}, e-mail: ${COMPANY.email}, tel. ${COMPANY.phone}.`],
+      en: [`The controller of your personal data is ${L.legalName}, ${COMPANY.street}, ${COMPANY.postalCity}, tax ID (NIP) ${L.nip}, REGON ${L.regon}, KRS ${L.krs}, e-mail: ${COMPANY.email}, phone: ${COMPANY.phone}.`],
     },
   },
   {
     h: { pl: '2. Jakie dane i w jakim celu przetwarzamy', en: '2. What data we process and why' },
     p: {
       pl: [
-        'Formularz kontaktowy (brief): imię i nazwisko, e-mail, opcjonalnie telefon i informacje o inwestycji – w celu odpowiedzi na zapytanie i przygotowania oferty (art. 6 ust. 1 lit. b i f RODO).',
+        'Formularz kontaktowy (brief): imię i nazwisko, e-mail, opcjonalnie telefon, kod pocztowy i miejscowość inwestycji oraz inne informacje o inwestycji – w celu odpowiedzi na zapytanie i przygotowania oferty (art. 6 ust. 1 lit. b i f RODO).',
         'Newsletter: adres e-mail – w celu wysyłki newslettera na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO). Zgodę możesz wycofać w każdej chwili.',
       ],
       en: [
-        'Contact form (brief): name, e-mail, optionally phone number and project details – to respond to your enquiry and prepare a proposal (Art. 6(1)(b) and (f) GDPR).',
+        'Contact form (brief): name, e-mail, optionally phone number, project postcode and town, and other project details – to respond to your enquiry and prepare a proposal (Art. 6(1)(b) and (f) GDPR).',
         'Newsletter: e-mail address – to send the newsletter based on your consent (Art. 6(1)(a) GDPR). You can withdraw consent at any time.',
       ],
     },
@@ -46,11 +47,11 @@ const SECTIONS: { h: Localized; p: Localized<string[]> }[] = [
     p: {
       pl: [
         'Niezbędny plik (localStorage „linea-cookie-consent”) zapamiętuje Twój wybór dotyczący cookies. Cookies analityczne i marketingowe są używane wyłącznie po wyrażeniu zgody w banerze.',
-        'Mapa OpenStreetMap na stronie kontaktowej ładuje się dopiero po kliknięciu przycisku – wcześniej nie łączymy się z zewnętrznymi serwerami. Czcionka jest hostowana lokalnie, bez Google Fonts.',
+        'Mapa Google na stronie kontaktowej ładuje się dopiero po kliknięciu przycisku „Pokaż mapę Google” – wcześniej nie łączymy się z serwerami Google. Po jej załadowaniu Google LLC może zapisywać własne pliki cookies zgodnie ze swoją polityką prywatności (policies.google.com/privacy). Linki „Otwórz w Google Maps” i „Wyznacz trasę” otwierają serwis Google w nowej karcie. Czcionka jest hostowana lokalnie, bez Google Fonts.',
       ],
       en: [
         'A necessary item (localStorage “linea-cookie-consent”) remembers your cookie choice. Analytics and marketing cookies are used only after you consent in the banner.',
-        'The OpenStreetMap map on the contact page loads only after you click the button – we do not connect to external servers before that. The font is self-hosted, without Google Fonts.',
+        'The Google map on the contact page loads only after you click “Show Google map” – we do not connect to Google servers before that. Once loaded, Google LLC may set its own cookies in line with its privacy policy (policies.google.com/privacy). The “Open in Google Maps” and “Get directions” links open Google’s service in a new tab. The font is self-hosted, without Google Fonts.',
       ],
     },
   },

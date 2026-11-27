@@ -26,6 +26,9 @@ npm run lint      # ESLint
 
 Publikacja: każdy push na gałąź `main` buduje i publikuje stronę na GitHub Pages (`.github/workflows/deploy.yml`).
 
+`sitemap.xml` powstaje przy każdym buildzie z danych w `src/data` (wtyczka w `vite.config.ts`), a `scripts/spa-pages.mjs`
+zapisuje kopię `index.html` dla każdego adresu z mapy strony, dzięki czemu GitHub Pages zwraca kod 200 dla każdej podstrony.
+
 ## Struktura
 
 ```
@@ -35,7 +38,8 @@ src/
   components/  nagłówek z menu rozwijanym, stopka, baner cookies, kalkulator, galeria, wyszukiwarka, suwak szkic/realizacja…
   pages/       podstrony: Start, Usługi (+ 8 podstron usług), Realizacje (+ szczegóły), Pracownia,
                Zespół (+ profile), Opinie, Kariera, Aktualności (+ wpisy), Poradnik, FAQ,
-               Kontakt (brief), Polityka prywatności, Deklaracja dostępności, 404 – razem 44 adresy w każdym języku
+               Kontakt (brief z kodem pocztowym, dane firmy, mapa Google), Polityka prywatności, Regulamin,
+               Deklaracja dostępności, 404 – razem 47 adresów w każdym języku
   lib/         walidacja formularzy, logika kalkulatora wyceny, wyszukiwarka
 public/
   images/      zdjęcia WebP (źródła w CREDITS.md)

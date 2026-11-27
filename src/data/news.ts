@@ -18,6 +18,73 @@ export interface NewsPost {
 
 export const NEWS: NewsPost[] = [
   {
+    slug: 'warsztaty-od-dzialki-do-pozwolenia-grudzien-2026',
+    date: '2026-11-26',
+    category: 'events',
+    author: 'Tomasz Wierzbicki',
+    image: 'studio-2',
+    title: {
+      pl: 'Warsztaty „Od działki do pozwolenia na budowę” – 12 grudnia 2026',
+      en: '“From plot to building permit” workshop – 12 December 2026',
+    },
+    excerpt: {
+      pl: 'Po dniu otwartym wiele osób pytało o formalności. W sobotę 12 grudnia w 3 godziny przejdziemy krok po kroku drogę od zakupu działki do pozwolenia na budowę.',
+      en: 'After our open day many visitors asked about paperwork. On Saturday 12 December we will spend 3 hours walking step by step from buying a plot to getting a building permit.',
+    },
+    event: { date: '2026-12-12', time: '10:00–13:00', place: { pl: 'ul. Ogrodowa 17, Łódź', en: '17 Ogrodowa St, Łódź' } },
+    body: {
+      pl: [
+        'Podczas listopadowego dnia otwartego najczęściej słyszeliśmy pytania nie o wygląd domu, ale o formalności: jakie dokumenty zebrać, ile to trwa i co zmienia nowy plan ogólny gminy. Dlatego w sobotę 12 grudnia organizujemy bezpłatne warsztaty dla inwestorów.',
+        '## Program',
+        '10:00 – jak sprawdzić działkę przed zakupem: MPZP, warunki zabudowy, plan ogólny, media i grunt. 11:00 – jakie dokumenty są potrzebne do projektu i ile czeka się na każdy z nich. 12:00 – pozwolenie na budowę czy zgłoszenie, typowe uwagi urzędu i jak ich uniknąć. Na koniec czas na pytania.',
+        '## Dla kogo',
+        'Dla osób, które planują zakup działki lub budowę domu w ciągu najbliższych dwóch lat. Warsztaty prowadzi architekt Tomasz Wierzbicki, a każdy uczestnik dostanie listę kontrolną dokumentów i drukowaną wersję naszego poradnika.',
+        '## Zapisy',
+        'Liczba miejsc jest ograniczona do 20 osób. Zapisz się przez formularz kontaktowy – w polu opisu wpisz „warsztaty 12.12”. Potwierdzenie wyślemy e-mailem.',
+      ],
+      en: [
+        'At our November open day most questions were not about how a house will look but about paperwork: which documents to collect, how long it takes and what the new municipal general plan changes. That is why on Saturday 12 December we are running a free workshop for clients.',
+        '## Programme',
+        '10:00 – how to check a plot before buying it: zoning plan, planning conditions, general plan, utilities and soil. 11:00 – which documents the design needs and how long each one takes. 12:00 – building permit or notification, typical comments from the authority and how to avoid them. Then time for questions.',
+        '## Who it is for',
+        'People planning to buy a plot or build a house within the next two years. The workshop is led by architect Tomasz Wierzbicki, and every participant receives a document checklist and a printed copy of our guide.',
+        '## Registration',
+        'Places are limited to 20. Register using the contact form – type “workshop 12.12” in the description field. We will confirm by e-mail.',
+      ],
+    },
+  },
+  {
+    slug: 'dzien-otwarty-podsumowanie',
+    date: '2026-11-23',
+    category: 'events',
+    author: 'Julia Kmiecik',
+    image: 'studio-1',
+    title: {
+      pl: 'Dzień otwarty w liczbach: 46 konsultacji w jedną sobotę',
+      en: 'Open day in numbers: 46 consultations in one Saturday',
+    },
+    excerpt: {
+      pl: 'W sobotę 21 listopada odwiedziło nas ponad 60 osób. Podsumowujemy, o co pytaliście najczęściej, i zapowiadamy kolejne spotkanie.',
+      en: 'Over 60 people visited us on Saturday 21 November. Here is what you asked about most often – and what comes next.',
+    },
+    body: {
+      pl: [
+        'Dziękujemy wszystkim, którzy w sobotę 21 listopada odwiedzili pracownię przy Ogrodowej. Przez pięć godzin przeprowadziliśmy 46 krótkich konsultacji, a 18 osób umówiło się już na pełną, bezpłatną konsultację projektu.',
+        '## O co pytaliście najczęściej',
+        'Najwięcej pytań dotyczyło formalności przy zakupie działki i nowego planu ogólnego gminy (17 rozmów), kosztów budowy domu (12) oraz adaptacji poddaszy i mieszkań w kamienicach (11). Kilka osób przyniosło gotowe projekty katalogowe do adaptacji.',
+        '## Co dalej',
+        'Ponieważ temat formalności wracał najczęściej, 12 grudnia organizujemy warsztaty „Od działki do pozwolenia na budowę” – szczegóły w osobnym wpisie. Kolejny dzień otwarty planujemy wiosną 2027 roku.',
+      ],
+      en: [
+        'Thank you to everyone who visited our studio on Ogrodowa Street on Saturday 21 November. In five hours we held 46 short consultations, and 18 people have already booked a full, free design consultation.',
+        '## What you asked about most',
+        'Most questions concerned the paperwork when buying a plot and the new municipal general plan (17 conversations), the cost of building a house (12) and converting attics and flats in tenement buildings (11). Several visitors brought catalogue designs to be adapted.',
+        '## What comes next',
+        'As paperwork came up most often, on 12 December we are running a workshop “From plot to building permit” – details in a separate post. The next open day is planned for spring 2027.',
+      ],
+    },
+  },
+  {
     slug: 'willa-biale-linie-fundamenty-gotowe',
     date: '2026-11-17',
     category: 'studio',

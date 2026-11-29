@@ -78,7 +78,7 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
   const { l } = useI18n()
   const initials = item.author
     .split(/\s+/)
-    .filter((w) => /^\p{L}/u.test(w))
+    .filter((w) => /^\p{Lu}/u.test(w)) // „Anna i Piotr K.” → „AP”, a nie „Ai”
     .slice(0, 2)
     .map((w) => w[0])
     .join('')

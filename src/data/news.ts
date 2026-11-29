@@ -139,7 +139,7 @@ export const NEWS: NewsPost[] = [
         '## Co zwróciło uwagę jury',
         'Zachowaliśmy żeliwne słupy, ceglane ściany i świetliki w dachu. Nowe elementy – szklane boksy, panele akustyczne i strefa kuchni – można w przyszłości zdemontować bez szkody dla budynku.',
         'Ważna była też akustyka: czas pogłosu w hali skróciliśmy z 2,1 s do 0,6 s, dzięki czemu 70 osób może pracować w jednej przestrzeni bez słuchawek.',
-        'Dziękujemy inwestorowi za zaufanie i ekipie wykonawczej za świetną współpracę. Pełny opis projektu znajdziesz w zakładce Projekty.',
+        'Dziękujemy inwestorowi za zaufanie i ekipie wykonawczej za świetną współpracę. Pełny opis projektu znajdziesz w zakładce Realizacje.',
       ],
       en: [
         'We are delighted to announce that our office project in a former spinning mill in Widzew has been commended in the “Adaptation and Regeneration” category. The jury praised the combination of the hall’s historic structure with a modern, people-friendly workplace.',

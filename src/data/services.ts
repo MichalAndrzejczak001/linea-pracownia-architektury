@@ -61,7 +61,7 @@ export const SERVICES: Service[] = [
       en: ['Consultation and plot analysis', 'Concept and visualisations (2 revision rounds)', 'Building design and permit', 'Technical design and choosing a contractor'],
     },
     rate: { min: 180, max: 260 },
-    priceNote: { pl: 'zł netto / m² pow. użytkowej', en: 'PLN net / m² of usable floor area' },
+    priceNote: { pl: 'netto / m² pow. użytkowej', en: 'net / m² of usable floor area' },
     priceExample: {
       pl: 'Przykład: dom 150 m² w standardzie rozszerzonym – ok. 30–36 tys. zł netto za pełny projekt z pozwoleniem.',
       en: 'Example: a 150 m² house, extended standard – about PLN 30–36k net for the full design including the permit.',
@@ -181,7 +181,7 @@ export const SERVICES: Service[] = [
       en: ['Survey and structural assessment', 'Extension concept', 'Building design', 'Supervising the junction of old and new'],
     },
     rate: { min: 190, max: 280 },
-    priceNote: { pl: 'zł netto / m² nowej powierzchni', en: 'PLN net / m² of new floor area' },
+    priceNote: { pl: 'netto / m² nowej powierzchni', en: 'net / m² of new floor area' },
     priceExample: {
       pl: 'Przykład: dobudowa 40 m² z nowym salonem – ok. 9–11 tys. zł netto, plus inwentaryzacja od 2 000 zł.',
       en: 'Example: a 40 m² extension with a new living room – about PLN 9–11k net, plus a survey from PLN 2,000.',
@@ -241,7 +241,7 @@ export const SERVICES: Service[] = [
       en: ['Survey and briefing', 'Space planning', 'Visualisations and material selection', 'Working drawings and cost estimate'],
     },
     rate: { min: 140, max: 220 },
-    priceNote: { pl: 'zł netto / m² wnętrza', en: 'PLN net / m² of interior' },
+    priceNote: { pl: 'netto / m² wnętrza', en: 'net / m² of interior' },
     priceExample: {
       pl: 'Przykład: mieszkanie 70 m² z pełną dokumentacją wykonawczą – ok. 11–14 tys. zł netto.',
       en: 'Example: a 70 m² flat with full working drawings – about PLN 11–14k net.',
@@ -301,7 +301,7 @@ export const SERVICES: Service[] = [
       en: ['Survey and heritage analysis', 'Concept with a mezzanine or new layout', 'Approvals and building design', 'Interior design and supervision'],
     },
     rate: { min: 200, max: 320 },
-    priceNote: { pl: 'zł netto / m² pow. użytkowej', en: 'PLN net / m² of usable floor area' },
+    priceNote: { pl: 'netto / m² pow. użytkowej', en: 'net / m² of usable floor area' },
     priceExample: {
       pl: 'Przykład: loft 110 m² z antresolą i uzgodnieniem konserwatorskim – ok. 26–31 tys. zł netto.',
       en: 'Example: a 110 m² loft with a mezzanine and heritage approval – about PLN 26–31k net.',
@@ -361,7 +361,7 @@ export const SERVICES: Service[] = [
       en: ['Workshop and needs analysis', 'Zoning and concept', 'Working design and approvals', 'Supervision and handover'],
     },
     rate: { min: 120, max: 200 },
-    priceNote: { pl: 'zł netto / m² lokalu', en: 'PLN net / m² of premises' },
+    priceNote: { pl: 'netto / m² lokalu', en: 'net / m² of premises' },
     priceExample: {
       pl: 'Przykład: biuro 400 m² na 45 stanowisk – ok. 55–65 tys. zł netto.',
       en: 'Example: a 400 m² office for 45 workstations – about PLN 55–65k net.',

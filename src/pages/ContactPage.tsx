@@ -42,7 +42,9 @@ function upcomingSlots(count = 8): string[] {
   const d = new Date()
   while (days.length < count) {
     d.setDate(d.getDate() + 1)
-    if (d.getDay() !== 0 && d.getDay() !== 6) days.push(d.toISOString().slice(0, 10))
+    // data lokalna (nie toISOString, które zwraca datę UTC – po północy przesuwała się o dzień)
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    if (d.getDay() !== 0 && d.getDay() !== 6) days.push(iso)
   }
   return days
 }

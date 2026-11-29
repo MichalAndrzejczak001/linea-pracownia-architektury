@@ -2,7 +2,8 @@ import { useI18n } from '../i18n/LanguageContext'
 import { COMPANY } from '../data/company'
 import { SERVICES } from '../data/services'
 
-const SITE = 'https://linea-architekci.pl'
+// Prawdziwy adres strony (np. GitHub Pages z podkatalogiem repozytorium), a nie stała domena
+const SITE = window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, '')
 
 /**
  * Dane strukturalne schema.org (JSON-LD) – wyszukiwarki rozpoznają firmę lokalną:

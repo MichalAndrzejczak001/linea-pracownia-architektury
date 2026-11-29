@@ -36,7 +36,7 @@ const SECTIONS: { h: Localized; p: Localized<string[]> }[] = [
     h: { pl: 'Znane ograniczenia', en: 'Known limitations' },
     p: {
       pl: [
-        'Film z realizacjami nie ma dźwięku ani audiodeskrypcji – zamiast tego ma napisy opisujące każdą realizację, a te same informacje są dostępne w zakładce Projekty.',
+        'Film z realizacjami nie ma dźwięku ani audiodeskrypcji – zamiast tego ma napisy opisujące każdą realizację, a te same informacje są dostępne w zakładce Realizacje.',
         'Mapa Google na stronie Kontakt pochodzi z zewnętrznego serwisu i może nie być w pełni dostępna. Adres i opis dojazdu podajemy tekstem obok mapy.',
         'Poradnik PDF ma strukturę nagłówków, ale nie jest w pełni oznaczonym dokumentem PDF/UA. Na prośbę wyślemy jego treść w formie tekstowej.',
       ],

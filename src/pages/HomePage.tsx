@@ -106,7 +106,9 @@ export function HomePage() {
             <p className="mt-4 text-lg leading-relaxed text-paper/80">{t.home.videoLead}</p>
             <p className="mt-4 text-sm text-paper/70">{t.home.videoNote}</p>
           </div>
+          {/* key: po zmianie języka odtwarzacz tworzy się od nowa, inaczej zostają stare napisy */}
           <video
+            key={lang}
             className="aspect-[16/10] w-full bg-ink-2 lg:col-span-3"
             controls
             muted

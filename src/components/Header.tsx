@@ -1,4 +1,4 @@
-import { useEffect, useState, type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { ArrowRight, Calculator, ChevronDown, Menu, X } from 'lucide-react'
 import { useI18n } from '../i18n/LanguageContext'
@@ -92,8 +92,18 @@ function DesktopItem({ item, open, setOpen, onNavigate }: { item: NavItem; open:
       e.currentTarget.querySelector<HTMLButtonElement>('button[aria-expanded]')?.focus()
     }
   }
+  // Krótkie opóźnienie zamknięcia: przejście kursorem z nazwy do panelu (także po skosie) nie zamyka listy
+  const closeTimer = useRef<number | undefined>(undefined)
+  const onMouseEnter = () => {
+    window.clearTimeout(closeTimer.current)
+    setOpen(true)
+  }
+  const onMouseLeave = () => {
+    closeTimer.current = window.setTimeout(() => setOpen(false), 200)
+  }
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
   return (
-    <li className={item.wide ? 'static' : 'relative'} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onBlur={onBlur} onKeyDown={onKeyDown}>
+    <li className={item.wide ? 'static' : 'relative'} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} onBlur={onBlur} onKeyDown={onKeyDown}>
       <span className="flex items-center gap-0.5">
         <NavLink to={item.to} end className={() => topClass(isActive(pathname, item))} onClick={onNavigate}>
           {item.label}
@@ -109,7 +119,13 @@ function DesktopItem({ item, open, setOpen, onNavigate }: { item: NavItem; open:
           <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
       </span>
-      <div id={panelId} hidden={!open} className={`absolute top-full z-50 pt-3 ${item.wide ? 'inset-x-4 sm:inset-x-6 lg:inset-x-8' : '-left-4 w-80'}`}>
+      {/* Szeroki panel jest pozycjonowany względem nagłówka, więc między nazwą a panelem jest szczelina –
+          niewidoczny „mostek” (before:) wypełnia ją, żeby kursor nie opuszczał elementu listy */}
+      <div
+        id={panelId}
+        hidden={!open}
+        className={`absolute top-full z-50 pt-3 ${item.wide ? 'inset-x-4 before:absolute before:inset-x-0 before:bottom-full before:h-6 sm:inset-x-6 lg:inset-x-8' : '-left-4 w-80'}`}
+      >
         <div className="border border-line bg-paper shadow-xl">
           <ul className={item.wide ? 'grid gap-1 p-4 md:grid-cols-2 xl:grid-cols-4' : 'p-2'}>
             {item.children!.map((c) => (
